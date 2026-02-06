@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhiraj Developers | Luxury Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#0b0b0c;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.6);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h2{
+      font-family:'Playfair Display',serif;
+      letter-spacing:2px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:30px;
+      font-weight:300;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#caa86b;
+    }
+
+    /* HERO */
+    .hero{
+      height:100vh;
+      background:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display:flex;
+      align-items:center;
+      padding-left:8%;
+    }
+
+    .hero-text{
+      max-width:650px;
+      animation:fadeUp 1.5s ease;
+    }
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:64px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      color:#ddd;
+      margin-bottom:35px;
+      font-size:18px;
+    }
+
+    .btn{
+      padding:14px 32px;
+      border:none;
+      background:#caa86b;
+      color:black;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .btn:hover{
+      background:white;
+    }
+
+    /* SECTION */
+    section{
+      padding:110px 8%;
+    }
+
+    .title{
+      font-family:'Playfair Display',serif;
+      font-size:42px;
+      margin-bottom:60px;
+      text-align:center;
+    }
+
+    /* PROJECT GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:#111;
+      border-radius:18px;
+      overflow:hidden;
+      transition:.5s;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+
+    .card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card h3{
+      font-family:'Playfair Display',serif;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#caa86b;
+      margin-top:10px;
+      font-weight:600;
+    }
+
+    /* PARALLAX */
+    .parallax{
+      height:420px;
+      background:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+
+    .parallax h2{
+      font-size:48px;
+      font-family:'Playfair Display',serif;
+      max-width:800px;
+    }
+
+    /* ABOUT */
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    .about h2{
+      font-family:'Playfair Display',serif;
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .about p{
+      color:#ccc;
+      line-height:1.8;
+    }
+
+    /* CONTACT */
+    .contact{
+      text-align:center;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:16px;
+      margin-top:15px;
+      border:none;
+      background:#151515;
+      color:white;
+      border-radius:8px;
+    }
+
+    textarea{
+      height:140px;
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      background:#050505;
+      color:#777;
+      margin-top:60px;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0;transform:translateY(40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @media(max-width:900px){
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <h2>ABHIRAJ DEVELOPERS</h2>
+  <div>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Where Luxury Meets Lifestyle</h1>
+    <p>Crafting iconic living spaces with world‑class architecture, premium amenities, and timeless design.</p>
+    <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Explore Projects</button>
+  </div>
+</section>
+
+
+<section id="projects">
+  <h2 class="title">Featured Developments</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Skyline Residences</h3>
+        <p>Ultra‑luxury apartments with skyline views, rooftop infinity pool, and smart home automation.</p>
+        <div class="price">Starting ₹1.8 Cr</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600047508788-786f386f1b7f?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Greenwood Villas</h3>
+        <p>Private villas surrounded by lush landscapes designed for peaceful, high‑end living.</p>
+        <div class="price">Starting ₹2.5 Cr</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80">
+      <div class="card-content">
+        <h3>Central Heights</h3>
+        <p>Located in the heart of the city with unmatched connectivity and premium retail spaces.</p>
+        <div class="price">Starting ₹1.2 Cr</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<div class="parallax">
+  <h2>Building Landmarks That Define Tomorrow</h2>
+</div>
+
+
+<section id="about" class="about">
+  <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=900&q=80">
+
+  <div>
+    <h2>25 Years of Excellence</h2>
+    <p>
+      Abhiraj Developers is committed to delivering architectural brilliance and unmatched quality.
+      Our developments combine innovation, sustainability, and elegance to create spaces people love to live in.
+      
+      With a strong legacy and forward‑thinking vision, we continue to redefine urban living.
+    </p>
+  </div>
+</section>
+
+
+<section id="contact" class="contact">
+  <h2 class="title">Schedule a Private Tour</h2>
+
+  <div style="max-width:600px;margin:auto">
+    <input placeholder="Your Name">
+    <input placeholder="Phone Number">
+    <input placeholder="Email">
+    <textarea placeholder="Tell us what you're looking for..."></textarea>
+    <br><br>
+    <button class="btn">Request Callback</button>
+  </div>
+</section>
+
+
+<footer>
+© 2026 Abhiraj Developers. All rights reserved.
+</footer>
+
+</body>
+</html>
